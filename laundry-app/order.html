@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laundry Pro</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* --- Body & Background --- */
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+    display: flex;
+    justify-content: center;
+    padding: 120px 20px 50px;
+    margin: 0;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background: #1e293b;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border-bottom: 2px solid #38bdf8;
+}
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.navbar a:hover { color: #38bdf8; }
+
+/* --- Container & Card --- */
+.container {
+    width: 500px;
+    max-width: 100%;
+}
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.2);
+}
+.form-title {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 5px;
+    color: #1b2a49;
+}
+.form-subtitle {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #475569;
+    font-weight: 500;
+}
+
+/* --- Form Groups --- */
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #334155;
+}
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+.form-group input:focus, .form-group select:focus {
+    border-color: #38bdf8;
+    outline: none;
+    box-shadow: 0 0 8px rgba(56,221,248,0.3);
+}
+
+/* --- Service Selection Cards --- */
+.service-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f1f5f9;
+    padding: 15px 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.service-card:hover {
+    background: #e0f2fe;
+    transform: translateY(-3px);
+}
+.service-card input[type="checkbox"] {
+    transform: scale(1.3);
+    margin-right: 15px;
+}
+.service-card .weight-input {
+    width: 70px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+.service-card .weight-input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 6px rgba(56,221,248,0.3);
+}
+
+/* --- Price Display --- */
+.price-box {
+    margin: 25px 0;
+    font-weight: 700;
+    text-align: center;
+    font-size: 20px;
+    color: #0ea5e9;
+    background: #e0f2fe;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #bae6fd;
+}
+
+/* --- Submit Button --- */
+button[type="submit"] {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(to right, #38bdf8, #0ea5e9);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* --- Responsive --- */
+@media(max-width:600px){
+    .container { width: 95%; }
+    .navbar { flex-direction: column; gap: 15px; }
+}
+
+/* PAYMENT LOGOS */
+.payment-logos {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.payment-logos img {
+    height:28px;
+    opacity:0.85;
+    transition:0.3s;
+}
+
+.payment-logos img:hover {
+    transform:scale(1.1);
+    opacity:1;
+}
+
+</style>
+
+<script>
+// Toggle individual service weight input
+function toggleService(service){
+    let input = document.getElementById(service + "_weight");
+    input.disabled = !input.disabled;
+    if(input.disabled) input.value = "";
+    calculateTotal();
+}
+
+// Calculate total price based on selected services
+function calculateTotal(){
+    let prices = {wash:150, wash_iron:200, dryclean:300};
+    let total = 0;
+    let data = [];
+
+    for(let key in prices){
+        let input = document.getElementById(key + "_weight");
+        if(!input.disabled && input.value > 0){
+            let weight = parseFloat(input.value);
+            let price = weight * prices[key];
+            total += price;
+            data.push({service: key, weight: weight, price: price});
+        }
+    }
+
+    document.getElementById("priceDisplay").innerHTML = "Total Price: KES " + total;
+    document.getElementById("services_data").value = JSON.stringify(data);
+}
+
+// Show M-Pesa phone field if selected
+function toggleMpesaField() {
+    let method = document.getElementById("payment_method").value;
+    let mpesaDiv = document.getElementById("mpesaPhoneDiv");
+    mpesaDiv.style.display = (method === "mpesa") ? "block" : "none";
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+<a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+<a href="order.html"><i class="fa-solid fa-basket-shopping"></i> Place Order</a>
+<a href="track_order.php"><i class="fa-solid fa-truck"></i> Track Order</a>
+<a href="admin.php"><i class="fa-solid fa-user-shield"></i> Admin</a>
+</div>
+
+<!-- Order Form Card -->
+<div class="container">
+<div class="card">
+<div class="form-title">Laundry Pro Orders</div>
+<div class="form-subtitle">Select services & place your order in seconds</div>
+
+<form action="process_order.php" method="POST" id="orderForm">
+
+    <div class="form-group">
+        <label>Customer Name</label>
+        <input type="text" name="customer_name" placeholder="John Doe" required>
+    </div>
+
+    <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" name="phone" placeholder="+2547XXXXXXXX" required>
+    </div>
+
+    <!-- Service Cards -->
+    <div class="form-group">
+        <label>Choose Services & Enter Weight</label>
+
+        <div class="service-card">
+            <label><input type="checkbox" onclick="toggleService('wash')"> Wash (150/kg)</label>
+            <input type="number" id="wash_weight" class="weight-input" placeholder="Kg" disabled oninput="calculateTotal()">
+        </div>
+
+        <div class="service-card">
+            <label><input type="checkbox" onclick="toggleService('wash_iron')"> Wash & Iron (200/kg)</label>
+            <input type="number" id="wash_iron_weight" class="weight-input" placeholder="Kg" disabled oninput="calculateTotal()">
+        </div>
+
+        <div class="service-card">
+            <label><input type="checkbox" onclick="toggleService('dryclean')"> Dry Clean (300/kg)</label>
+            <input type="number" id="dryclean_weight" class="weight-input" placeholder="Kg" disabled oninput="calculateTotal()">
+        </div>
+    </div>
+
+    <!-- Payment Method -->
+    <div class="form-group">
+        <label>Payment Method</label>
+        <select name="payment_method" id="payment_method" onchange="toggleMpesaField()" required>
+            <option value="">Select Payment Method</option>
+            <option value="cash">Cash</option>
+            <option value="mpesa">M-Pesa</option>
+            <option value="card">Card (Visa/Master)</option>
+            <option value="paypal">PayPal</option>
+        </select>
+    </div>
+<!-- Payment Logos -->
+<div class="payment-logos">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Binance_logo.svg" alt="Binance">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" alt="Bitcoin">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+</div>
+    <div class="form-group" id="mpesaPhoneDiv" style="display:none;">
+        <label>M-Pesa Phone Number</label>
+        <input type="text" name="mpesa_phone" placeholder="Enter M-Pesa Number">
+    </div>
+
+    <div class="price-box" id="priceDisplay">Total Price: KES 0</div>
+    <input type="hidden" name="services_data" id="services_data">
+
+    <button type="submit">Place Order</button>
+</form>
+</div>
+</div>
+
+</body>
+</html>

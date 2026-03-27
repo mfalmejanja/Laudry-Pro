@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laundry Pro</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+html { scroll-behavior:smooth; }
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#eef2ff,#f8fafc);
+color:#1e293b;
+}
+
+/* NAVBAR */
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 60px;
+background:rgba(27,42,73,0.95);
+backdrop-filter: blur(10px);
+color:white;
+z-index:1000;
+}
+
+.logo{
+font-size:22px;
+font-weight:600;
+letter-spacing:1px;
+}
+
+.nav-links{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-size:14px;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#38bdf8;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+url("https://images.unsplash.com/photo-1581578731548-c64695cc6952");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+padding:40px;
+}
+
+.hero h1{
+font-size:56px;
+font-weight:700;
+margin-bottom:15px;
+animation:fadeUp 1s ease;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:30px;
+opacity:0.9;
+}
+
+/* BUTTONS */
+.btn{
+display:inline-block;
+padding:14px 30px;
+margin:8px;
+border-radius:10px;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.order-btn{
+background:linear-gradient(135deg,#22c55e,#16a34a);
+color:white;
+}
+
+.track-btn{
+background:linear-gradient(135deg,#facc15,#eab308);
+color:black;
+}
+
+.admin-btn{
+background:linear-gradient(135deg,#374151,#111827);
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-4px) scale(1.02);
+box-shadow:0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* FEATURES */
+.features{
+padding:100px 20px;
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top:-60px;
+}
+
+.card{
+background:rgba(255,255,255,0.8);
+backdrop-filter: blur(10px);
+padding:30px;
+width:260px;
+border-radius:16px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.icon{
+font-size:42px;
+color:#3b82f6;
+margin-bottom:15px;
+}
+
+/* SERVICES */
+.services{
+padding:90px 20px;
+text-align:center;
+}
+
+.services h2{
+font-size:36px;
+margin-bottom:40px;
+}
+
+.service-grid{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.service-card{
+background:white;
+padding:30px;
+width:240px;
+border-radius:16px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.service-card:hover{
+transform:translateY(-8px);
+}
+
+/* PRICING */
+.pricing{
+padding:90px 20px;
+background:#e9f2ff;
+text-align:center;
+}
+
+.price-card{
+background:white;
+padding:25px;
+width:220px;
+border-radius:16px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* TESTIMONIALS */
+.testimonials{
+padding:90px 20px;
+text-align:center;
+}
+
+#reviewsContainer{
+display:flex;
+overflow-x:auto;
+gap:20px;
+padding:15px;
+scroll-behavior:smooth;
+}
+
+#reviewsContainer::-webkit-scrollbar{
+height:8px;
+}
+
+#reviewsContainer::-webkit-scrollbar-thumb{
+background:#3b82f6;
+border-radius:10px;
+}
+
+.testimonial{
+flex:0 0 auto;
+min-width:260px;
+background:white;
+padding:25px;
+border-radius:16px;
+box-shadow:0 6px 18px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.testimonial:hover{
+transform:scale(1.05);
+}
+
+/* REVIEW FORM */
+.review-box{
+margin-top:40px;
+}
+
+.review-box input{
+padding:12px;
+margin:6px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.review-box button{
+padding:12px 25px;
+background:#3b82f6;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.review-box button:hover{
+background:#1d4ed8;
+}
+
+/* CONTACT */
+.contact{
+padding:80px 20px;
+background:#2563eb;
+color:white;
+text-align:center;
+}
+
+/* FOOTER */
+.footer{
+background:#1b2a49;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+.hero h1{font-size:34px;}
+.features, .service-grid{flex-direction:column; align-items:center;}
+.navbar{padding:15px 20px;}
+}
+
+
+/* SERVICES MARQUEE */
+.services-marquee{
+padding:60px 20px;
+background:#ffffff;
+text-align:center;
+overflow:hidden;
+}
+
+.services-marquee h2{
+font-size:32px;
+margin-bottom:30px;
+}
+
+.marquee-wrapper{
+position:relative;
+overflow:hidden;
+}
+
+.marquee-wrapper::before,
+.marquee-wrapper::after{
+content:"";
+position:absolute;
+top:0;
+width:80px;
+height:100%;
+z-index:2;
+}
+
+.marquee-wrapper::before{
+left:0;
+background:linear-gradient(to right,#fff,transparent);
+}
+
+.marquee-wrapper::after{
+right:0;
+background:linear-gradient(to left,#fff,transparent);
+}
+
+.marquee-track{
+display:flex;
+gap:20px;
+width:max-content;
+animation:scrollMarquee 20s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track{
+animation-play-state:paused;
+}
+
+.service-pill{
+background:#f1f5f9;
+padding:14px 22px;
+border-radius:50px;
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:600;
+white-space:nowrap;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.service-pill i{
+color:#3b82f6;
+}
+
+.service-pill:hover{
+transform:scale(1.08);
+background:#e0f2fe;
+}
+
+@keyframes scrollMarquee{
+0%{ transform:translateX(0); }
+100%{ transform:translateX(-50%); }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="logo">Laundry Pro</div>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="order.html">Order</a></li>
+<li><a href="track_order.php">Track Order</a></li>
+<li><a href="login.php">Admin</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div>
+<h1>Premium Laundry Experience</h1>
+<p>Fast • Reliable • Modern Laundry Management</p>
+<a href="order.html" class="btn order-btn">Place Order</a>
+<a href="track_order.php" class="btn track-btn">Track Order</a>
+<a href="login.php" class="btn admin-btn">Admin</a>
+</div>
+</section>
+
+<!-- SERVICES MARQUEE -->
+<section class="services-marquee">
+
+<h2>Our Services</h2>
+
+<div class="marquee-wrapper">
+    <div class="marquee-track">
+
+        <div class="service-pill"><i class="fa-solid fa-shirt"></i> Wash & Fold</div>
+        <div class="service-pill"><i class="fa-solid fa-wind"></i> Dry Cleaning</div>
+        <div class="service-pill"><i class="fa-solid fa-fire"></i> Ironing</div>
+        <div class="service-pill"><i class="fa-solid fa-broom"></i> Deep Cleaning</div>
+        <div class="service-pill"><i class="fa-solid fa-clock"></i> Express Service</div>
+        <div class="service-pill"><i class="fa-solid fa-truck"></i> Pickup & Delivery</div>
+
+        <!-- duplicate for smooth loop -->
+        <div class="service-pill"><i class="fa-solid fa-shirt"></i> Wash & Fold</div>
+        <div class="service-pill"><i class="fa-solid fa-wind"></i> Dry Cleaning</div>
+        <div class="service-pill"><i class="fa-solid fa-fire"></i> Ironing</div>
+        <div class="service-pill"><i class="fa-solid fa-broom"></i> Deep Cleaning</div>
+        <div class="service-pill"><i class="fa-solid fa-clock"></i> Express Service</div>
+        <div class="service-pill"><i class="fa-solid fa-truck"></i> Pickup & Delivery</div>
+
+    </div>
+</div>
+
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+<div class="card">
+<i class="fa-solid fa-basket-shopping icon"></i>
+<h3>Easy Ordering</h3>
+<p>Place orders in seconds with our smart system.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-truck icon"></i>
+<h3>Live Tracking</h3>
+<p>Monitor your laundry in real-time.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-shirt icon"></i>
+<h3>Premium Care</h3>
+<p>Handled with professional precision.</p>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+<h2>Customer Reviews</h2>
+
+<div id="reviewsContainer">
+<div class="testimonial">
+<p>"Excellent service!"</p>
+<strong>- Sarah</strong>
+</div>
+<div class="testimonial">
+<p>"Very fast and reliable."</p>
+<strong>- James</strong>
+</div>
+</div>
+
+<div class="review-box">
+<h3>Leave a Review</h3>
+<input type="text" id="reviewName" placeholder="Your Name">
+<input type="text" id="reviewText" placeholder="Your Review">
+<button onclick="addReview()">Submit</button>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+<h2>Contact Us</h2>
+<p>Phone: +254 735854452</p>
+<p>Email: laundrypro001@gmail.com</p>
+<p>Mombasa, Kenya</p>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">© 2026 Laundry Pro</div>
+
+<script>
+function addReview(){
+let name = document.getElementById("reviewName").value;
+let text = document.getElementById("reviewText").value;
+
+if(!name || !text){
+alert("Fill all fields");
+return;
+}
+
+let container = document.getElementById("reviewsContainer");
+
+let div = document.createElement("div");
+div.className = "testimonial";
+div.innerHTML = `<p>"${text}"</p><strong>- ${name}</strong>`;
+
+container.prepend(div);
+
+document.getElementById("reviewName").value="";
+document.getElementById("reviewText").value="";
+}
+</script>
+
+</body>
+</html>
